@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رواق - على شاطئ البحر</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+*{box-sizing:border-box;font-family:system-ui,Tahoma}
+body{margin:0;background:#fff7ed;padding:10px;padding-bottom:90px}
+header{background:linear-gradient(135deg,#ea580c,#f97316);color:#fff;padding:12px;border-radius:16px;text-align:center}
+header h1{margin:4px 0 0;font-size:22px}
+.banner{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px 0}
+.banner div{background:#fff;border:1px solid #fed7aa;border-radius:12px;padding:8px;text-align:center;font-size:12px}
+.banner b{display:block;font-size:16px;color:#9a3412}
+.card{background:#fff;border-radius:14px;padding:11px;margin:9px 0;box-shadow:0 1px 6px #0001}
+.card h3{margin:0 0 8px;font-size:15px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.stat{border-radius:12px;padding:9px;text-align:center;color:#fff;font-size:13px}
+.stat b{display:block;font-size:17px}
+.c1{background:#f97316}.c2{background:#fb923c}.c3{background:#0284c7}.c4{background:#dc2626}.c5{background:#7c3aed}
+input,select,button,textarea{width:100%;padding:9px;border-radius:10px;border:1px solid #eee;margin-top:6px;font-size:14px}
+button{background:#ea580c;color:#fff;border:0;font-weight:bold;cursor:pointer}
+button.del{background:#ef4444} button.gray{background:#64748b} button.light{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa} button.pay{background:#16a34a}
+.item{border-bottom:1px solid #eee;padding:8px 0;font-size:14px}
+.flex{display:flex;gap:6px;margin-top:6px} .flex button{margin:0;padding:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dayCard{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px;margin-top:8px;font-size:14px}
+.dayCard p{margin:4px 0;display:flex;justify-content:space-between;gap:8px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;gap:4px;padding:8px;border-top:1px solid #eee;z-index:20}
+.bottom button{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;font-size:12px;padding:8px 4px;min-width:62px}
+.bottom button.active{background:#ea580c;color:#fff}
+.debtCard{background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:10px;margin-top:8px;font-size:14px}
+.page{display:none} .page.active{display:block}
+.companyBig{background:linear-gradient(135deg,#ea580c,#f97316);color:#fff;border-radius:16px;padding:14px;text-align:center;margin:10px 0}
+.companyBig b{font-size:30px;display:block}
+.companyRow{display:flex;justify-content:space-between;background:#fff;border-radius:11px;padding:10px;margin-top:6px;font-size:14px}
+.splitBox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.splitCard{border-radius:14px;padding:12px;text-align:center;color:#fff;font-size:13px}
+.splitCard b{font-size:20px;display:block}
+.me{background:#0284c7}.partner{background:#7c3aed}
+.filterBtns{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px}
+.filterBtns button{background:#fff;color:#9a3412;border:1px solid #fed7aa;padding:8px 2px;font-size:12px}
+.filterBtns button.active{background:#ea580c;color:#fff}
+.workerRow{display:flex;justify-content:space-between;align-items:center;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:9px;margin-top:6px;font-size:14px}
+.toggleOn{background:#16a34a} .toggleOff{background:#64748b}
+#toast{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:#16a34a;color:#fff;padding:10px 18px;border-radius:20px;display:none;z-index:99;font-weight:bold}
+#invoiceBox{background:#fff;border:2px solid #ea580c;border-radius:14px;padding:14px;margin-top:10px}
+#invoiceBox table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+#invoiceBox td,#invoiceBox th{border:1px solid #eee;padding:7px;text-align:right}
+.invHead{display:flex;justify-content:space-between;font-size:13px;color:#555}
+.logoWrap{text-align:center;margin-bottom:6px}
+.logoWrap img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #ea580c;background:#fff}
+.logoCircle{width:82px;height:82px;border-radius:50%;background:linear-gradient(135deg,#ea580c,#f97316);color:#fff;font-size:42px;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.logoName{font-size:22px;font-weight:bold;color:#ea580c;margin:4px 0 0}
+.logoSub{font-size:12px;color:#888;margin:0}
+</style>
+</head>
+<body>
+<div id="toast">✅ تم الحفظ</div>
+<header><div id="headerLogoWrap"><img id="headerLogoImg" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;background:#fff;display:none"><div id="headerLogoEmoji" style="font-size:36px">🧡</div></div><h1>رواق - على شاطئ البحر</h1></header>
+<div class="banner"><div>💰 إجمالي الشغل<b id="bannerWork">0 ₪</b></div><div>💸 سلفات العمال<b id="bannerSalaf">0 ₪</b></div><div>✨ صافي الربح<b id="bannerNet">0 ₪</b></div></div>
+<div id="pageTaskira" class="page active">
+<div class="card stats"><div class="stat c1">💰 شغل اليوم<b id="todayWork">0 ₪</b></div><div class="stat c2">🛒 المشتريات<b id="todayBuy">0 ₪</b></div><div class="stat c3">💸 سلفات<b id="todaySalaf">0 ₪</b></div><div class="stat c4">🧾 ديون<b id="todayDebt">0 ₪</b></div><div class="stat c5" style="grid-column:span 2">✨ الصافي<b id="todayNet">0 ₪</b></div></div>
+<div class="card"><h3>💰 شغل اليوم</h3><div class="row2"><input id="workCash" type="number" placeholder="💵 نقدي"><input id="workPalpay" type="number" placeholder="📱 PalPay"></div><div class="row2"><input id="workJawwal" type="number" placeholder="📲 جوال بي"><input id="workBank" type="number" placeholder="🏦 بنك"></div><input id="workNote" placeholder="✏️ ملاحظة"></div>
+<div class="card"><h3>📦 شو طلع من المخزن؟</h3><div class="row2"><select id="stockSelect"></select><input id="stockQty" type="number" placeholder="العدد"></div><button onclick="addStockOut()" class="light">➕ أضف</button><div id="stockOutList"></div></div>
+<div class="card"><h3>🛒 المشتريات</h3><input id="buyItem" placeholder="📦 شو اشتريت؟"><div class="row2"><input id="buyAmount" type="number" placeholder="💵 المبلغ ₪"><input id="buyFrom" placeholder="🏪 من وين؟"></div><button onclick="addBuy()" class="light">➕ أضف</button><div id="buyListToday"></div></div>
+<div class="card"><h3>💸 سلفات</h3><select id="salafWorker" onchange="fillWorkerSalaf()"></select><div class="row2"><input id="salafAmount" type="number" placeholder="💵 المبلغ ₪"><input id="salafNote" placeholder="✏️ ملاحظة"></div><button onclick="addSalaf()" class="light">➕ أضف سلفة</button><div id="salafListToday"></div><small id="workerSalafInfo" style="color:#64748b"></small></div>
+<div class="card"><h3>🧾 دين</h3><input id="debtName" placeholder="👤 اسم الزبون"><div class="row2"><input id="debtAmount" type="number" placeholder="💵 كم عليه؟"><input id="debtPhone" placeholder="📱 جواله"></div><input id="debtItems" placeholder="📦 شو أخذ؟"><button onclick="addDebt()" class="light">➕ أضف</button><div id="debtListToday"></div></div>
+<div class="card"><h3>🌙 سكر اليوم</h3><input id="closeDate" type="date"><textarea id="closeNote" rows="2" placeholder="📝 ملاحظة..."></textarea><button onclick="closeDay()" id="closeBtn" style="padding:12px">🌙 حفظ التسكيرة</button><button onclick="clearToday()" class="gray">🧹 مسح</button><button onclick="showInvoiceFromToday()" style="background:#7c3aed">🧾 عرض فاتورة اليوم</button></div>
+<div class="card"><h3>🖼️ شعار رواق</h3><input type="file" id="logoInput" accept="image/*" onchange="uploadLogo(event)"><button onclick="resetLogo()" class="gray">↩️ رجع الشعار الافتراضي</button></div>
+<div id="invoiceWrap"></div>
+<div class="card"><h3>🧾 ديون الزبائن</h3><input id="searchDebt" placeholder="🔍 ابحث..." oninput="render()"><div id="allDebtsList"></div></div>
+<div class="card"><h3>📅 الأيام</h3><div id="historyList"></div></div>
+</div>
+<div id="pageWorkers" class="page"><div class="card"><h3>👷 إضافة عامل</h3><input id="wName" placeholder="👤 اسم العامل"><div class="row2"><input id="wPhone" placeholder="📱 جواله"><input id="wSalary" type="number" placeholder="💰 الراتب (اختياري)"></div><button onclick="addWorker()">➕ إضافة عامل</button></div><div class="card"><h3>👷 العمال</h3><div id="workersList"></div></div><div class="card"><h3>💸 سلفات العمال</h3><div id="workersSalafTotal"></div></div></div>
+<div id="pageStock" class="page"><div class="card"><h3>📦 إضافة بضاعة</h3><input id="sName" placeholder="📦 اسم الصنف"><div class="row2"><input id="sQty" type="number" placeholder="العدد"><input id="sPrice" type="number" placeholder="سعر البيع ₪"></div><button onclick="addStock()">➕ إضافة للمخزن</button></div><div class="card"><h3>📦 المخزن</h3><div id="stockList"></div></div></div>
+<div id="pageCompany" class="page"><div class="card"><h3>🏢 حساب الشركة</h3><div class="filterBtns"><button id="f-week" onclick="setCompanyFilter('week')">أسبوع</button><button id="f-month" onclick="setCompanyFilter('month')">شهر</button><button id="f-year" onclick="setCompanyFilter('year')">سنة</button><button id="f-custom" class="active" onclick="setCompanyFilter('custom')">من - إلى</button></div><div id="customDates"><div class="row2"><div><small>من:</small><input id="fromDate" type="date" onchange="renderCompany()"></div><div><small>إلى:</small><input id="toDate" type="date" onchange="renderCompany()"></div></div><button onclick="renderCompany()" style="background:#0d9488">🔄 احسب</button></div><div id="companyResult"></div></div><div class="card"><h3>📋 الأيام</h3><div id="companyDaysList"></div></div><div class="card"><button onclick="backupCopy()" style="background:#0d9488">📋 نسخ الكود / نسخة احتياطية</button><button onclick="exportData()" style="background:#292524">📤 تحميل نسخة</button><button onclick="shareCompany()" style="background:#25D366">📲 واتساب</button></div></div>
+<div class="bottom"><button id="btnTaskira" class="active" onclick="showPage('taskira')">🌙 تسكيرة</button><button id="btnWorkers" onclick="showPage('workers')">👷 عمال</button><button id="btnStock" onclick="showPage('stock')">📦 مخزن</button><button id="btnCompany" onclick="showPage('company')">🏢 الشركة</button></div>
+<script>
+let days=JSON.parse(localStorage.getItem('kafi_v22_days')||'[]');let debts=JSON.parse(localStorage.getItem('kafi_v22_debts')||'[]');let workers=JSON.parse(localStorage.getItem('kafi_v22_workers')||'[]');let stock=JSON.parse(localStorage.getItem('kafi_v22_stock')||'[]');let tempBuys=JSON.parse(localStorage.getItem('kafi_v22_tempBuys')||'[]');let tempSalafs=JSON.parse(localStorage.getItem('kafi_v22_tempSalafs')||'[]');let tempDebts=JSON.parse(localStorage.getItem('kafi_v22_tempDebts')||'[]');let tempStockOut=JSON.parse(localStorage.getItem('kafi_v22_tempStockOut')||'[]');let logo=localStorage.getItem('kafi_logo')||'';let companyFilter='custom';let editingIndex=-1;let d=new Date();document.getElementById('closeDate').value=d.toISOString().slice(0,10);let first=new Date(d.getFullYear(),d.getMonth(),1);document.getElementById('fromDate').value=first.toISOString().slice(0,10);document.getElementById('toDate').value=d.toISOString().slice(0,10);
+function toast(t){let e=document.getElementById('toast');e.innerText=t||'✅ تم الحفظ';e.style.display='block';setTimeout(()=>e.style.display='none',2000)}
+function uploadLogo(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{logo=r.result;localStorage.setItem('kafi_logo',logo);toast('✅ تم حفظ شعار رواق');render()};r.readAsDataURL(f)}
+function resetLogo(){logo='';localStorage.removeItem('kafi_logo');toast('✅ رجع الشعار الافتراضي');render()}
+function logoHTML(){if(logo) return `<div class="logoWrap"><img src="${logo}"><div class="logoName">رواق - على شاطئ البحر</div><p class="logoSub">🧾 فاتورة تسكيرة اليوم</p></div>`;return `<div class="logoWrap"><div class="logoCircle">🧡</div><div class="logoName">رواق - على شاطئ البحر</div><p class="logoSub">🧾 فاتورة تسكيرة اليوم</p></div>`}
+function updateHeaderLogo(){let img=document.getElementById('headerLogoImg');let em=document.getElementById('headerLogoEmoji');if(logo){img.src=logo;img.style.display='inline-block';em.style.display='none'}else{img.style.display='none';em.style.display='block'}}
+function showPage(p){['taskira','workers','stock','company'].forEach(x=>{document.getElementById('page'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('active',x===p);document.getElementById('btn'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('active',x===p)});window.scrollTo({top:0});if(p==='company')renderCompany();}
+function setCompanyFilter(f){companyFilter=f;['week','month','year','custom'].forEach(x=>document.getElementById('f-'+x).classList.toggle('active',x===f));document.getElementById('customDates').style.display=f==='custom'?'block':'none';renderCompany();}
+function saveAll(){localStorage.setItem('kafi_v22_days',JSON.stringify(days));localStorage.setItem('kafi_v22_debts',JSON.stringify(debts));localStorage.setItem('kafi_v22_workers',JSON.stringify(workers));localStorage.setItem('kafi_v22_stock',JSON.stringify(stock));localStorage.setItem('kafi_v22_tempBuys',JSON.stringify(tempBuys));localStorage.setItem('kafi_v22_tempSalafs',JSON.stringify(tempSalafs));localStorage.setItem('kafi_v22_tempDebts',JSON.stringify(tempDebts));localStorage.setItem('kafi_v22_tempStockOut',JSON.stringify(tempStockOut));}
+function addWorker(){let n=document.getElementById('wName').value.trim();if(!n){alert('اكتب اسم العامل');return}workers.push({id:Date.now(),name:n,phone:document.getElementById('wPhone').value,salary:parseFloat(document.getElementById('wSalary').value)||0,on:true,present:true,salafTotal:0});['wName','wPhone','wSalary'].forEach(i=>document.getElementById(i).value='');saveAll();render();toast('✅ تم إضافة العامل')}
+function toggleWorker(id,field){let w=workers.find(x=>x.id===id);w[field]=!w[field];saveAll();render()}
+function editSalary(id){let w=workers.find(x=>x.id===id);let s=prompt('الراتب الجديد لـ '+w.name,w.salary||'');if(s!==null){w.salary=parseFloat(s)||0;saveAll();render();toast('✅ تم حفظ الراتب')}}
+function delWorker(id){if(confirm('تحذف العامل؟')){workers=workers.filter(x=>x.id!==id);saveAll();render()}}
+function fillWorkerSalaf(){let id=parseFloat(document.getElementById('salafWorker').value);let w=workers.find(x=>x.id===id);document.getElementById('workerSalafInfo').innerText=w?`سلفاته: ${w.salafTotal||0} ₪ | راتبه: ${w.salary||'بدون راتب'}`:''}
+function addStock(){let n=document.getElementById('sName').value.trim();let q=parseFloat(document.getElementById('sQty').value)||0;if(!n||!q){alert('اكتب الصنف والعدد');return}let ex=stock.find(x=>x.name===n);if(ex){ex.qty+=q;ex.price=parseFloat(document.getElementById('sPrice').value)||ex.price}else stock.push({id:Date.now(),name:n,qty:q,price:parseFloat(document.getElementById('sPrice').value)||0});['sName','sQty','sPrice'].forEach(i=>document.getElementById(i).value='');saveAll();render();toast('✅ تم إضافة للمخزن')}
+function delStock(id){if(confirm('تحذف الصنف؟')){stock=stock.filter(x=>x.id!==id);saveAll();render()}}
+function addStockOut(){let id=parseFloat(document.getElementById('stockSelect').value);let q=parseFloat(document.getElementById('stockQty').value)||0;let item=stock.find(x=>x.id===id);if(!item||!q){alert('اختار الصنف والعدد');return}tempStockOut.push({id:item.id,name:item.name,qty:q,price:item.price,total:q*item.price});document.getElementById('stockQty').value='';saveAll();render()}
+function removeStockOut(i){tempStockOut.splice(i,1);saveAll();render()}
+function addBuy(){let item=document.getElementById('buyItem').value.trim();let amt=parseFloat(document.getElementById('buyAmount').value);if(!item||!amt){alert('اكتب شو اشتريت والمبلغ');return}tempBuys.push({item,amount:amt,from:document.getElementById('buyFrom').value});['buyItem','buyAmount','buyFrom'].forEach(i=>document.getElementById(i).value='');saveAll();render()}
+function addSalaf(){let wid=parseFloat(document.getElementById('salafWorker').value);let w=workers.find(x=>x.id===wid);let name=w?w.name:'';let amt=parseFloat(document.getElementById('salafAmount').value);if(!amt){alert('اكتب المبلغ');return}tempSalafs.push({name,amount:amt,note:document.getElementById('salafNote').value,workerId:wid});if(w)w.salafTotal=(w.salafTotal||0)+amt;['salafAmount','salafNote'].forEach(i=>document.getElementById(i).value='');saveAll();render()}
+function addDebt(){let name=document.getElementById('debtName').value.trim();let amt=parseFloat(document.getElementById('debtAmount').value);if(!name||!amt){alert('اكتب اسم الزبون وكم عليه');return}tempDebts.push({name,amount:amt,phone:document.getElementById('debtPhone').value,items:document.getElementById('debtItems').value,date:document.getElementById('closeDate').value});['debtName','debtAmount','debtPhone','debtItems'].forEach(i=>document.getElementById(i).value='');saveAll();render()}
+function getWork(){let c=parseFloat(document.getElementById('workCash').value)||0;let p=parseFloat(document.getElementById('workPalpay').value)||0;let j=parseFloat(document.getElementById('workJawwal').value)||0;let b=parseFloat(document.getElementById('workBank').value)||0;return {cash:c,palpay:p,jawwal:j,bank:b,total:c+p+j+b}}
+function closeDay(){let w=getWork();let buyTotal=tempBuys.reduce((s,x)=>s+x.amount,0);let salafTotal=tempSalafs.reduce((s,x)=>s+x.amount,0);let debtTotal=tempDebts.reduce((s,x)=>s+x.amount,0);let date=document.getElementById('closeDate').value;if(w.total===0&&buyTotal===0&&salafTotal===0&&debtTotal===0&&tempStockOut.length===0){alert('ما دخلت شي!');return}tempStockOut.forEach(o=>{let it=stock.find(x=>x.id===o.id);if(it)it.qty=Math.max(0,it.qty-o.qty)});if(editingIndex===-1){tempDebts.forEach(t=>{debts.push({id:Date.now()+Math.random(),name:t.name,amount:t.amount,phone:t.phone,items:t.items,date:date})});days.unshift({date,work:w,workNote:document.getElementById('workNote').value,buys:[...tempBuys],salafs:[...tempSalafs],debts:[...tempDebts],stockOut:[...tempStockOut],note:document.getElementById('closeNote').value,buyTotal,salafTotal,debtTotal,net:w.total-buyTotal});}else{days[editingIndex]={date,work:w,workNote:document.getElementById('workNote').value,buys:[...tempBuys],salafs:[...tempSalafs],debts:[...tempDebts],stockOut:[...tempStockOut],note:document.getElementById('closeNote').value,buyTotal,salafTotal,debtTotal,net:w.total-buyTotal};editingIndex=-1;document.getElementById('closeBtn').innerText='🌙 حفظ التسكيرة';}saveAll();tempBuys=[];tempSalafs=[];tempDebts=[];tempStockOut=[];saveAll();['workCash','workPalpay','workJawwal','workBank','workNote','closeNote'].forEach(i=>document.getElementById(i).value='');toast('✅ تم حفظ التسكيرة');render();}
+function clearToday(){if(confirm('تمسح؟')){tempBuys=[];tempSalafs=[];tempDebts=[];tempStockOut=[];editingIndex=-1;document.getElementById('closeBtn').innerText='🌙 حفظ التسكيرة';saveAll();render()}}
+function editDay(i){let day=days[i];editingIndex=i;document.getElementById('closeDate').value=day.date;document.getElementById('workCash').value=day.work.cash;document.getElementById('workPalpay').value=day.work.palpay;document.getElementById('workJawwal').value=day.work.jawwal||'';document.getElementById('workBank').value=day.work.bank||'';document.getElementById('workNote').value=day.workNote||'';document.getElementById('closeNote').value=day.note||'';tempBuys=[...(day.buys||[])];tempSalafs=[...(day.salafs||[])];tempDebts=[...(day.debts||[])];tempStockOut=[...(day.stockOut||[])];document.getElementById('closeBtn').innerText='✏️ حفظ التعديل';showPage('taskira');render();toast('✏️ عدل واحفظ')}
+function delDay(i){if(confirm('تحذف هاليوم؟')){days.splice(i,1);saveAll();render()}}
+function payDebt(id){let debt=debts.find(x=>x.id===id);if(confirm('الزبون '+debt.name+' دفع '+debt.amount+' ₪ ؟')){debts=debts.filter(x=>x.id!==id);saveAll();render()}}
+function delDebt(id){if(confirm('تحذف؟')){debts=debts.filter(x=>x.id!==id);saveA
